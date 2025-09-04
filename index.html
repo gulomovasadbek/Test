@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT SCHOOL KIDS | TEST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #fca311;
+            --info: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --background: #ffffff;
+            --text: #333333;
+            --card-bg: #ffffff;
+            --border: #dee2e6;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gradient-start: #4361ee;
+            --gradient-end: #3a0ca3;
+        }
+
+        .dark-mode {
+            --primary: #4cc9f0;
+            --secondary: #4361ee;
+            --background: #121212;
+            --text: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --border: #444;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --gradient-start: #4cc9f0;
+            --gradient-end: #4361ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(67, 97, 238, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(76, 201, 240, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 80%, rgba(58, 12, 163, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            transform: rotate(30deg);
+        }
+
+        .theme-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg) scale(1.1);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 8px;
+            box-shadow: 0 5px 15px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-start {
+            background-color: var(--success);
+        }
+
+        .btn-admin {
+            background-color: var(--info);
+        }
+
+        .btn-logout {
+            background-color: var(--danger);
+        }
+
+        .btn-add {
+            background-color: var(--warning);
+        }
+
+        .btn-back {
+            background-color: var(--secondary);
+        }
+
+        .screen {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow);
+            margin-bottom: 35px;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #welcome-screen {
+            display: block;
+            text-align: center;
+        }
+
+        .welcome-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 220px;
+            padding: 25px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .feature i {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .feature:hover i {
+            transform: scale(1.2);
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            transition: all 0.3s;
+        }
+
+        .question:hover {
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .question-number {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number i {
+            margin-right: 10px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px var(--shadow);
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .option-input {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--primary);
+        }
+
+        .progress-container {
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            z-index: 1;
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+        }
+
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .timer i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .result-item {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateX(5px);
+        }
+
+        .correct {
+            background-color: rgba(76, 201, 240, 0.2);
+            border: 1px solid rgba(76, 201, 240, 0.5);
+        }
+
+        .incorrect {
+            background-color: rgba(247, 37, 133, 0.2);
+            border: 1px solid rgba(247, 37, 133, 0.5);
+        }
+
+        .admin-form {
+            margin-bottom: 35px;
+            padding: 25px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            color: var(--text);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .login-form {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 35px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 25px;
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .hidden-admin-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            opacity: 0.3;
+            transition: all 0.3s;
+            z-index: 100;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .hidden-admin-btn:hover {
+            opacity: 1;
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .question-list {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--card-bg);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .question-item {
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .question-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .question-item h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .question-item h4 i {
+            margin-right: 10px;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat {
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            flex: 1;
+            min-width: 180px;
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            opacity: 0.7;
+            z-index: 1000;
+            animation: confetti-fall 5s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-icon {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            z-index: 99;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .save-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px var(--shadow);
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="theme-switch">
+                <button class="theme-btn" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <h1><i class="fas fa-laptop-code"></i> Kompyuterdan Testlar</h1>
+            <p class="subtitle">Interfaol test platformasi</p>
+        </header>
+        
+        <!-- Asosiy ekran -->
+        <div id="welcome-screen" class="screen">
+            <div class="welcome-content">
+                <h2>Xush kelibsiz!</h2>
+                <p>Bu saytda siz kompyuter savodxonligi bo'yicha bilimingizni sinab ko'rishingiz mumkin. Test 50 ta savoldan iborat bo'lib, har bir to'g'ri javob 2 ballga teng.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-brain"></i>
+                        <h3>Bilimingizni sinang</h3>
+                        <p>50 ta savol orqali o'z bilimingizni sinab ko'ring</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Ballar to'plang</h3>
+                        <p>Har to'g'ri javobingiz uchun 2 ball oling</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Natijalarni ko'ring</h3>
+                        <p>Test oxirida batafsil natijalaringizni ko'ring</p>
+                    </div>
+                </div>
+                
+                <button id="start-btn" class="btn btn-start">
+                    <i class="fas fa-play"></i> Testni Boshlash
+                </button>
+
+                <div class="timer-container" id="welcome-timer">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="overall-timer">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test ekrani -->
+        <div id="test-screen" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress-bar"></div>
+                </div>
+                <p>Savol: <span id="current-question">1</span>/<span id="total-questions">50</span></p>
+            </div>
+            
+            <div id="question-container"></div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <button id="back-btn" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i> Ortga
+                </button>
+                
+                <div style="display: flex;">
+                    <button id="prev-btn" class="btn">
+                        <i class="fas fa-chevron-left"></i> Oldingi
+                    </button>
+                    <button id="next-btn" class="btn">
+                        Keyingi <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <button id="finish-btn" class="btn btn-start" style="display: none;">
+                    <i class="fas fa-flag-checkered"></i> Yakunlash
+                </button>
+            </div>
+
+            <div class="timer-container">
+                <div class="timer">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span id="question-timer">00:30</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Natija ekrani -->
+        <div id="result-screen" class="screen">
+            <h2><i class="fas fa-medal"></i> Test natijalari</h2>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="score">0</div>
+                    <div class="stat-label">Umumiy ball</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="correct-answers">0</div>
+                    <div class="stat-label">To'g'ri javoblar</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="incorrect-count">0</div>
+                    <div class="stat-label">Noto'g'ri javoblar</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="time-taken">00:00</div>
+                    <div class="stat-label">Sarflangan vaqt</div>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-exclamation-circle"></i> Noto'g'ri javob berilgan savollar:</h3>
+            <div id="incorrect-answers"></div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="restart-btn" class="btn btn-start">
+                    <i class="fas fa-redo"></i> Qayta boshlash
+                </button>
+                <button id="review-btn" class="btn">
+                    <i class="fas fa-eye"></i> Ko'rib chiqish
+                </button>
+            </div>
+        </div>
+        
+        <!-- Admin kirish ekrani -->
+        <div id="admin-login-screen" class="screen">
+            <h2 style="text-align: center;"><i class="fas fa-lock"></i> Admin kirish</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="admin-login">Login</label>
+                    <input type="text" id="admin-login" class="form-input" placeholder="Loginingizni kiriting">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="admin-password">Parol</label>
+                    <input type="password" id="admin-password" class="form-input" placeholder="Parolingizni kiriting">
+                </div>
+                <button id="admin-login-btn" class="btn" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Kirish
+                </button>
+                <p id="login-error" style="color: var(--danger); text-align: center; margin-top: 15px; display: none;">
+                    <i class="fas fa-exclamation-circle"></i> Login yoki parol noto'g'ri
+                </p>
+            </div>
+        </div>
+        
+        <!-- Admin paneli -->
+        <div id="admin-panel-screen" class="screen">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2><i class="fas fa-cogs"></i> Admin paneli</h2>
+                <button id="logout-btn" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Chiqish
+                </button>
+            </div>
+            
+            <div class="admin-form">
+                <h3><i class="fas fa-plus-circle"></i> Yangi test qo'shish</h3>
+                <div class="form-group">
+                    <label class="form-label">Savol matni</label>
+                    <textarea id="new-question" class="form-textarea" placeholder="Savol matnini kiriting" rows="3"></textarea>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label class="form-label">Variant A</label>
+                        <input type="text" id="option-a" class="form-input" placeholder="Variant A">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Variant B</label>
+                        <input type="text" id="option-b" class="form-input" placeholder="Variant B">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Variant C</label>
+                        <input type="text" id="option-c" class="form-input" placeholder="Variant C">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Variant D</label>
+                        <input type="text" id="option-d" class="form-input" placeholder="Variant D">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">To'g'ri javob</label>
+                    <select id="correct-answer" class="form-select">
+                        <option value="a">A variant</option>
+                        <option value="b">B variant</option>
+                        <option value="c">C variant</option>
+                        <option value="d">D variant</option>
+                    </select>
+                </div>
+                
+                <button id="add-question-btn" class="btn btn-add">
+                    <i class="fas fa-plus"></i> Test qo'shish
+                </button>
+            </div>
+            
+            <div>
+                <h3><i class="fas fa-list"></i> Mavjud testlar</h3>
+                <p>Jami savollar: <span id="total-questions-count">0</span> ta</p>
+                
+                <div class="question-list" id="questions-container">
+                    <!-- Savollar ro'yxati bu yerda ko'rsatiladi -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>IT SCHOOL KIDS | Barcha huquqlar himoyalangan. &copy; 2025</p>
+        </footer>
+        
+        <!-- Yashirin admin tugmasi -->
+        <button id="hidden-admin-btn" class="btn hidden-admin-btn">
+            <i class="fas fa-cog"></i>
+        </button>
+
+        <!-- Floating icon -->
+        <div class="floating-icon" id="save-status">
+            <i class="fas fa-save"></i>
+        </div>
+
+        <!-- Save indicator -->
+        <div class="save-indicator" id="save-indicator">
+            <i class="fas fa-check-circle"></i> Saqlandi
+        </div>
+    </div>
+
+    <script>
+        // Dastur o'zgaruvchilari
+        let questions = JSON.parse(localStorage.getItem('computer_literacy_questions')) || [
+            {
+                id: 1,
+                question: "Kompyuter nima?",
+                options: {
+                    a: "Hisoblash qurilmasi",
+                    b: "O'yinchoq",
+                    c: "Telefon",
+                    d: "Kitob"
+                },
+                correctAnswer: "a"
+            },
+            {
+                id: 2,
+                question: "Klaviaturada qanday belgilar mavjud?",
+                options: {
+                    a: "Faqat harflar",
+                    b: "Faqat raqamlar",
+                    c: "Harflar, raqamlar va belgilar",
+                    d: "Faqat rasmlar"
+                },
+                correctAnswer: "c"
+            },
+            {
+                id: 3,
+                question: "Maus nima?",
+                options: {
+                    a: "Kichkina hayvon",
+                    b: "Kompyuter sichqonchasi",
+                    c: "Klaviatura turi",
+                    d: "Telefon modeli"
+                },
+                correctAnswer: "b"
+            },
+            {
+                id: 4,
+                question: "Ekran nima?",
+                options: {
+                    a: "Kompyuterning ko'rish qismi",
+                    b: "Kompyuterning eshigi",
+                    c: "Klaviatura tugmasi",
+                    d: "Ovoz chiqaradigan qism"
+                },
+                correctAnswer: "a"
+            },
+            {
+                id: 5,
+                question: "Internet nima?",
+                options: {
+                    a: "Dunyo kompyuterlar tarmog'i",
+                    b: "Televizor dasturi",
+                    c: "Radio to'lqini",
+                    d: "Telefon liniyasi"
+                },
+                correctAnswer: "a"
+            }
+        ];
+        
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let score = 0;
+        let usedQuestionIds = new Set();
+        let questionTimer;
+        let overallTimer;
+        let startTime;
+        let timeSpent = 0;
+        
+        // DOM elementlari
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const testScreen = document.getElementById('test-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const adminLoginScreen = document.getElementById('admin-login-screen');
+        const adminPanelScreen = document.getElementById('admin-panel-screen');
+        
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const backBtn = document.getElementById('back-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const hiddenAdminBtn = document.getElementById('hidden-admin-btn');
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const addQuestionBtn = document.getElementById('add-question-btn');
+        const themeToggle = document.getElementById('theme-toggle');
+        const saveStatus = document.getElementById('save-status');
+        const saveIndicator = document.getElementById('save-indicator');
+        
+        const questionContainer = document.getElementById('question-container');
+        const currentQuestionElement = document.getElementById('current-question');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreElement = document.getElementById('score');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const incorrectCountElement = document.getElementById('incorrect-count');
+        const incorrectAnswersElement = document.getElementById('incorrect-answers');
+        const totalQuestionsCountElement = document.getElementById('total-questions-count');
+        const questionTimerElement = document.getElementById('question-timer');
+        const overallTimerElement = document.getElementById('overall-timer');
+        const timeTakenElement = document.getElementById('time-taken');
+        
+        const adminLoginInput = document.getElementById('admin-login');
+        const adminPasswordInput = document.getElementById('admin-password');
+        const loginErrorElement = document.getElementById('login-error');
+        
+        const newQuestionInput = document.getElementById('new-question');
+        const optionAInput = document.getElementById('option-a');
+        const optionBInput = document.getElementById('option-b');
+        const optionCInput = document.getElementById('option-c');
+        const optionDInput = document.getElementById('option-d');
+        const correctAnswerSelect = document.getElementById('correct-answer');
+        
+        const questionsContainer = document.getElementById('questions-container');
+        
+        // Dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agar savollar yetarli emas bo'lsa, ularni ko'paytiramiz
+            while (questions.length < 50) {
+                const newQuestions = [...questions];
+                questions = questions.concat(newQuestions);
+            }
+            
+            // Faqat 50 ta savolni olamiz
+            questions = questions.slice(0, 50);
+            
+            // Har bir savolga unique ID beramiz
+            questions.forEach((q, index) => {
+                q.id = index + 1;
+            });
+            
+            totalQuestionsElement.textContent = questions.length;
+            
+            // Hodisalar bilan bog'lash
+            startBtn.addEventListener('click', startTest);
+            nextBtn.addEventListener('click', nextQuestion);
+            prevBtn.addEventListener('click', prevQuestion);
+            backBtn.addEventListener('click', goBack);
+            finishBtn.addEventListener('click', finishTest);
+            restartBtn.addEventListener('click', restartTest);
+            reviewBtn.addEventListener('click', reviewTest);
+            hiddenAdminBtn.addEventListener('click', showAdminLogin);
+            adminLoginBtn.addEventListener('click', adminLogin);
+            logoutBtn.addEventListener('click', logout);
+            addQuestionBtn.addEventListener('click', addQuestion);
+            themeToggle.addEventListener('click', toggleTheme);
+            saveStatus.addEventListener('click', manualSave);
+            
+            // Progress bar yangilash
+            updateProgressBar();
+            
+            // Mahalliy saqlashdan savollarni yuklash
+            loadQuestions();
+            
+            // Tema tekshirish
+            checkTheme();
+            
+            // Umumiy vaqtni hisoblash
+            startOverallTimer();
+            
+            // Avtosaqlash
+            setInterval(autoSave, 30000);
+        });
+        
+        // Testni boshlash
+        function startTest() {
+            welcomeScreen.style.display = 'none';
+            testScreen.style.display = 'block';
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            usedQuestionIds.clear();
+            startTime = new Date();
+            
+            // Savollarni aralashtirish
+            shuffleArray(questions);
+            
+            showQuestion();
+            startQuestionTimer();
+        }
+        
+        // Savolni ko'rsatish
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            
+            // Progress bar yangilash
+            updateProgressBar();
+            
+            // Tugmalarni yangilash
+            prevBtn.style.display = currentQuestionIndex > 0 ? 'inline-block' : 'none';
+            nextBtn.style.display = currentQuestionIndex < questions.length - 1 ? 'inline-block' : 'none';
+            finishBtn.style.display = currentQuestionIndex === questions.length - 1 ? 'inline-block' : 'none';
+            
+            let optionsHTML = '';
+            for (const option in question.options) {
+                const isSelected = userAnswers[currentQuestionIndex] === option;
+                optionsHTML += `
+                    <label class="option-label ${isSelected ? 'selected' : ''}">
+                        <input type="radio" name="answer" value="${option}" class="option-input" ${isSelected ? 'checked' : ''}>
+                        <span>${option.toUpperCase()}. ${question.options[option]}</span>
+                    </label>
+                `;
+            }
+            
+            questionContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number"><i class="fas fa-question-circle"></i> Savol ${currentQuestionIndex + 1}</div>
+                    <h3>${question.question}</h3>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                </div>
+            `;
+            
+            // Radio tugmalarni tinglash
+            const radioInputs = document.querySelectorAll('input[name="answer"]');
+            radioInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    // Tanlangan variantni ajratib olish
+                    document.querySelectorAll('.option-label').forEach(label => {
+                        label.classList.remove('selected');
+                    });
+                    
+                    if (this.checked) {
+                        this.parentElement.classList.add('selected');
+                        userAnswers[currentQuestionIndex] = this.value;
+                        
+                        // Avtosaqlash
+                        autoSave();
+                    }
+                });
+            });
+        }
+        
+        // Keyingi savol
+        function nextQuestion() {
+            // Foydalanuvchi javobini tekshiramiz
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                alert("Iltimos, javob variantlaridan birini tanlang!");
+                return;
+            }
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                resetQuestionTimer();
+                showQuestion();
+            }
+        }
+        
+        // Oldingi savol
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                resetQuestionTimer();
+                showQuestion();
+            }
+        }
+        
+        // Ortga qaytish
+        function goBack() {
+            if (currentQuestionIndex === 0) {
+                if (confirm("Testni tugatib asosiy menyuga qaytmoqchimisiz?")) {
+                    testScreen.style.display = 'none';
+                    welcomeScreen.style.display = 'block';
+                    stopQuestionTimer();
+                }
+            } else {
+                currentQuestionIndex--;
+                resetQuestionTimer();
+                showQuestion();
+            }
+        }
+        
+        // Testni yakunlash
+        function finishTest() {
+            // Foydalanuvchi javobini tekshiramiz
+            if (userAnswers[currentQuestionIndex] === undefined) {
+                alert("Iltimos, javob variantlaridan birini tanlang!");
+                return;
+            }
+            
+            testScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+            stopQuestionTimer();
+            
+            // Sarflangan vaqtni hisoblash
+            const endTime = new Date();
+            timeSpent = Math.floor((endTime - startTime) / 1000);
+            timeTakenElement.textContent = formatTime(timeSpent);
+            
+            // Ballarni hisoblaymiz
+            score = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let incorrectHTML = '';
+            
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].correctAnswer) {
+                    score += 2; // Har bir to'g'ri javob 2 ball
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                    incorrectHTML += `
+                        <div class="result-item incorrect">
+                            <p><strong>Savol ${i + 1}:</strong> ${questions[i].question}</p>
+                            <p>Sizning javobingiz: ${userAnswers[i] ? userAnswers[i].toUpperCase() : "Javob yo'q"} - 
+                            ${questions[i].options[userAnswers[i]] || "Javob yo'q"}</p>
+                            <p>To'g'ri javob: ${questions[i].correctAnswer.toUpperCase()} - 
+                            ${questions[i].options[questions[i].correctAnswer]}</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            scoreElement.textContent = score;
+            correctAnswersElement.textContent = correctCount;
+            incorrectCountElement.textContent = incorrectCount;
+            
+            if (incorrectHTML === '') {
+                incorrectAnswersElement.innerHTML = `
+                    <div class="result-item correct">
+                        <p><i class="fas fa-trophy"></i> Barcha savollarga to'g'ri javob berdingiz! Ajoyib!</p>
+                    </div>
+                `;
+                createConfetti();
+            } else {
+                incorrectAnswersElement.innerHTML = incorrectHTML;
+            }
+        }
+        
+        // Testni qayta boshlash
+        function restartTest() {
+            resultScreen.style.display = 'none';
+            welcomeScreen.style.display = 'block';
+        }
+        
+        // Testni ko'rib chiqish
+        function reviewTest() {
+            resultScreen.style.display = 'none';
+            testScreen.style.display = 'block';
+            currentQuestionIndex = 0;
+            showQuestion();
+            
+            // Ko'rib chiqish rejimida tugmalarni o'zgartiramiz
+            nextBtn.textContent = "Keyingi";
+            prevBtn.textContent = "Oldingi";
+            finishBtn.style.display = 'none';
+            
+            // Javoblarni o'zgartirishni taqiqlaymiz
+            const radioInputs = document.querySelectorAll('input[name="answer"]');
+            radioInputs.forEach(input => {
+                input.disabled = true;
+            });
+        }
+        
+        // Progress bar yangilash
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Savol vaqtini boshlash
+        function startQuestionTimer() {
+            let timeLeft = 30;
+            
+            questionTimer = setInterval(() => {
+                timeLeft--;
+                questionTimerElement.textContent = formatTime(timeLeft);
+                
+                if (timeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    if (currentQuestionIndex < questions.length - 1) {
+                        nextQuestion();
+                    } else {
+                        finishTest();
+                    }
+                }
+            }, 1000);
+        }
+        
+        // Savol vaqtini to'xtatish
+        function stopQuestionTimer() {
+            clearInterval(questionTimer);
+        }
+        
+        // Savol vaqtini qayta boshlash
+        function resetQuestionTimer() {
+            stopQuestionTimer();
+            startQuestionTimer();
+        }
+        
+        // Umumiy vaqt hisoblagichi
+        function startOverallTimer() {
+            let totalSeconds = 0;
+            
+            overallTimer = setInterval(() => {
+                totalSeconds++;
+                overallTimerElement.textContent = formatTime(totalSeconds);
+            }, 1000);
+        }
+        
+        // Vaqtni formatlash
+        function formatTime(seconds) {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            
+            return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Konfetti effekti
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = [
+                    'var(--primary)',
+                    'var(--success)',
+                    'var(--warning)',
+                    'var(--danger)',
+                    'var(--info)'
+                ][Math.floor(Math.random() * 5)];
+                confetti.style.width = (5 + Math.random() * 10) + 'px';
+                confetti.style.height = (5 + Math.random() * 10) + 'px';
+                
+                document.body.appendChild(confetti);
+                
+                // Konfettini olib tashlash
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Admin kirish oynasini ko'rsatish
+        function showAdminLogin() {
+            welcomeScreen.style.display = 'none';
+            testScreen.style.display = 'none';
+            resultScreen.style.display = 'none';
+            adminPanelScreen.style.display = 'none';
+            adminLoginScreen.style.display = 'block';
+        }
+        
+        // Admin sifatida kirish
+        function adminLogin() {
+            const login = adminLoginInput.value;
+            const password = adminPasswordInput.value;
+            
+            if (login === "SHAKH" && password === "1122") {
+                adminLoginScreen.style.display = 'none';
+                adminPanelScreen.style.display = 'block';
+                loadAdminQuestions();
+            } else {
+                loginErrorElement.style.display = 'block';
+            }
+        }
+        
+        // Admin panelidan chiqish
+        function logout() {
+            adminPanelScreen.style.display = 'none';
+            welcomeScreen.style.display = 'block';
+            adminLoginInput.value = '';
+            adminPasswordInput.value = '';
+            loginErrorElement.style.display = 'none';
+        }
+        
+        // Yangi test qo'shish
+        function addQuestion() {
+            const newQuestion = {
+                id: questions.length > 0 ? Math.max(...questions.map(q => q.id)) + 1 : 1,
+                question: newQuestionInput.value,
+                options: {
+                    a: optionAInput.value,
+                    b: optionBInput.value,
+                    c: optionCInput.value,
+                    d: optionDInput.value
+                },
+                correctAnswer: correctAnswerSelect.value
+            };
+            
+            if (!newQuestion.question || !newQuestion.options.a || !newQuestion.options.b || 
+                !newQuestion.options.c || !newQuestion.options.d) {
+                alert("Iltimos, barcha maydonlarni to'ldiring!");
+                return;
+            }
+            
+            questions.push(newQuestion);
+            saveQuestions();
+            loadAdminQuestions();
+            
+            // Maydonlarni tozalash
+            newQuestionInput.value = '';
+            optionAInput.value = '';
+            optionBInput.value = '';
+            optionCInput.value = '';
+            optionDInput.value = '';
+            correctAnswerSelect.value = 'a';
+            
+            alert("Yangi test muvaffaqiyatli qo'shildi!");
+        }
+        
+        // Admin panelida savollarni ko'rsatish
+        function loadAdminQuestions() {
+            let questionsHTML = '';
+            
+            questions.forEach((q, index) => {
+                questionsHTML += `
+                    <div class="question-item">
+                        <h4><i class="fas fa-question"></i> ${index + 1}. ${q.question}</h4>
+                        <p><strong>A)</strong> ${q.options.a} | <strong>B)</strong> ${q.options.b} | <strong>C)</strong> ${q.options.c} | <strong>D)</strong> ${q.options.d}</p>
+                        <p><strong>To'g'ri javob:</strong> ${q.correctAnswer.toUpperCase()}</p>
+                        <div class="question-actions">
+                            <button class="btn btn-small" onclick="editQuestion(${index})">
+                                <i class="fas fa-edit"></i> Tahrirlash
+                            </button>
+                            <button class="btn btn-small btn-logout" onclick="deleteQuestion(${index})">
+                                <i class="fas fa-trash"></i> O'chirish
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            questionsContainer.innerHTML = questionsHTML;
+            totalQuestionsCountElement.textContent = questions.length;
+        }
+        
+        // Savolni tahrirlash
+        function editQuestion(index) {
+            const q = questions[index];
+            
+            // Maydonlarni to'ldirish
+            newQuestionInput.value = q.question;
+            optionAInput.value = q.options.a;
+            optionBInput.value = q.options.b;
+            optionCInput.value = q.options.c;
+            optionDInput.value = q.options.d;
+            correctAnswerSelect.value = q.correctAnswer;
+            
+            // Savolni o'chirib, yangisini qo'shamiz
+            questions.splice(index, 1);
+            saveQuestions();
+            loadAdminQuestions();
+            
+            alert("Savol tahrirlash uchun maydonlar to'ldirildi. Yangi ma'lumotlarni kiriting va 'Test qo'shish' tugmasini bosing.");
+        }
+        
+        // Savolni o'chirish
+        function deleteQuestion(index) {
+            if (confirm("Haqiqatan ham bu savolni o'chirmoqchimisiz?")) {
+                questions.splice(index, 1);
+                saveQuestions();
+                loadAdminQuestions();
+            }
+        }
+        
+        // Savollarni saqlash
+        function saveQuestions() {
+            localStorage.setItem('computer_literacy_questions', JSON.stringify(questions));
+            showSaveIndicator();
+        }
+        
+        // Savollarni yuklash
+        function loadQuestions() {
+            const savedQuestions = localStorage.getItem('computer_literacy_questions');
+            if (savedQuestions) {
+                questions = JSON.parse(savedQuestions);
+            }
+            
+            // Foydalanuvchi javoblarini yuklash
+            const savedAnswers = localStorage.getItem('user_answers');
+            if (savedAnswers) {
+                userAnswers = JSON.parse(savedAnswers);
+            }
+            
+            // Joriy savol indeksini yuklash
+            const savedIndex = localStorage.getItem('current_question_index');
+            if (savedIndex) {
+                currentQuestionIndex = parseInt(savedIndex);
+            }
+        }
+        
+        // Avtosaqlash
+        function autoSave() {
+            localStorage.setItem('user_answers', JSON.stringify(userAnswers));
+            localStorage.setItem('current_question_index', currentQuestionIndex);
+            showSaveIndicator();
+        }
+        
+        // Qo'lda saqlash
+        function manualSave() {
+            autoSave();
+            showSaveIndicator();
+        }
+        
+        // Saqlash indikatorini ko'rsatish
+        function showSaveIndicator() {
+            saveIndicator.classList.add('show');
+            
+            setTimeout(() => {
+                saveIndicator.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Massiv elementlarini aralashtirish
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        // Tema almashish
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            
+            // Tugma ikonkasini yangilash
+            themeToggle.innerHTML = isDarkMode ? 
+                '<i class="fas fa-sun"></i>' : 
+                '<i class="fas fa-moon"></i>';
+        }
+        
+        // Tema tekshirish
+        function checkTheme() {
+            const darkMode = localStorage.getItem('darkMode') === 'true';
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+        
+        // Global funktsiyalarga kirish
+        window.deleteQuestion = deleteQuestion;
+        window.editQuestion = editQuestion;
+    </script>
+</body>
+</html>
